@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Configuration - Progress Bar</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #1a1a2e;
+        color: #e0e0e0;
+        font-family: "Courier New", monospace;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+
+      .config-container {
+        background-color: #2b2b3d;
+        border: 1px solid #3a3a5c;
+        border-radius: 10px;
+        padding: 40px;
+        width: 400px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      h1 {
+        font-size: 18px;
+        margin-bottom: 30px;
+        color: #a0a0c0;
+        text-align: center;
+      }
+
+      .form-group {
+        margin-bottom: 24px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        color: #8888aa;
+      }
+
+      .input-row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      input[type="number"] {
+        background-color: #1a1a2e;
+        border: 1px solid #3a3a5c;
+        border-radius: 6px;
+        color: #e0e0e0;
+        font-family: "Courier New", monospace;
+        font-size: 16px;
+        padding: 10px 14px;
+        width: 80px;
+        text-align: center;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      input[type="number"]:focus {
+        border-color: #6a6a9c;
+      }
+
+      .input-label {
+        font-size: 14px;
+        color: #8888aa;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        background-color: #3a3a5c;
+        border: 1px solid #4a4a6c;
+        border-radius: 6px;
+        color: #e0e0e0;
+        font-family: "Courier New", monospace;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+
+      button:hover {
+        background-color: #4a4a6c;
+      }
+
+      .feedback {
+        margin-top: 16px;
+        text-align: center;
+        font-size: 13px;
+        color: #66bb6a;
+        min-height: 20px;
+        transition: opacity 0.3s;
+      }
+
+      .current-config {
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid #3a3a5c;
+        font-size: 13px;
+        color: #6a6a8c;
+        text-align: center;
+      }
+
+      a {
+        color: #8888bb;
+        text-decoration: none;
+        font-size: 13px;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .nav {
+        margin-top: 20px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="config-container">
+      <h1>[ CONFIGURATION ]</h1>
+
+      <div class="form-group">
+        <label>Durée de la progression :</label>
+        <div class="input-row">
+          <input type="number" id="minutes" min="0" max="999" value="10" />
+          <span class="input-label">min</span>
+          <input type="number" id="seconds" min="0" max="59" value="0" />
+          <span class="input-label">sec</span>
+        </div>
+      </div>
+
+      <button id="saveBtn">Sauvegarder</button>
+
+      <div class="feedback" id="feedback"></div>
+
+      <div class="current-config" id="currentConfig"></div>
+
+      <div class="nav">
+        <a href="index.html">← Voir le rendu</a>
+      </div>
+    </div>
+
+    <script>
+      const minutesInput = document.getElementById("minutes");
+      const secondsInput = document.getElementById("seconds");
+      const saveBtn = document.getElementById("saveBtn");
+      const feedback = document.getElementById("feedback");
+      const currentConfig = document.getElementById("currentConfig");
+
+      function loadConfig() {
+        const saved = localStorage.getItem("progressDuration");
+        if (saved) {
+          const totalSeconds = parseInt(saved, 10);
+          const min = Math.floor(totalSeconds / 60);
+          const sec = totalSeconds % 60;
+          minutesInput.value = min;
+          secondsInput.value = sec;
+          displayCurrentConfig(totalSeconds);
+        } else {
+          displayCurrentConfig(600);
+        }
+      }
+
+      function displayCurrentConfig(totalSeconds) {
+        const min = Math.floor(totalSeconds / 60);
+        const sec = totalSeconds % 60;
+        currentConfig.textContent = `Config actuelle : ${min}min ${sec}s`;
+      }
+
+      saveBtn.addEventListener("click", () => {
+        const min = Math.max(0, parseInt(minutesInput.value, 10) || 0);
+        const sec = Math.max(
+          0,
+          Math.min(59, parseInt(secondsInput.value, 10) || 0),
+        );
+        const totalSeconds = min * 60 + sec;
+
+        if (totalSeconds === 0) {
+          feedback.textContent = "La durée doit être supérieure à 0.";
+          feedback.style.color = "#ef5350";
+          return;
+        }
+
+        localStorage.setItem("progressDuration", totalSeconds.toString());
+        displayCurrentConfig(totalSeconds);
+
+        feedback.textContent = "Configuration sauvegardée !";
+        feedback.style.color = "#66bb6a";
+
+        setTimeout(() => {
+          feedback.textContent = "";
+        }, 2000);
+      });
+
+      loadConfig();
+    </script>
+  </body>
+</html>

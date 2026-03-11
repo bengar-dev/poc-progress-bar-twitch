@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Progress Bar - Overlay</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="terminal-window">
+      <div class="terminal-header">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-green"></span>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-line">
+          <span class="label">[STATUT]</span> :
+          <span id="status"
+            >Compilation en cours<span class="dots"
+              ><span class="dot-char">.</span><span class="dot-char">.</span
+              ><span class="dot-char">.</span></span
+            ></span
+          >
+        </div>
+        <div class="terminal-line">
+          <span class="label">[PROGRESSION]</span> :
+          <span id="progress-bar">[----------]</span>
+          <span id="progress-percent">0%</span>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
